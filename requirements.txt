@@ -1,8 +1,8 @@
-﻿streamlit
+﻿fastapi
+uvicorn
 pandas
 numpy
 scikit-learn==1.6.1
 catboost
 joblib
 pyarrow
-plotly
