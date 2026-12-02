@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { API_BASE } from './api'
 import Navbar from './components/Navbar'
+import LandingPage from './components/LandingPage'
 import PricingStudio from './components/PricingStudio'
 import CompsDossier from './components/CompsDossier'
 import MarketAnalytics from './components/MarketAnalytics'
@@ -38,7 +40,7 @@ function downloadCsv(filename, headers, rows) {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('studio')
+  const [activeTab, setActiveTab] = useState('landing')
   const [meta, setMeta] = useState(null)
   const [metaError, setMetaError] = useState(null)
   const [draftForm, setDraftForm] = useState(null)
@@ -319,7 +321,12 @@ export default function App() {
     }
   }, [activeTab, prediction, dossierData, marketData, validationData])
 
-  if (metaError) {
+  const handleSelectView = useCallback((nextView) => {
+    setActiveTab(nextView)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [])
+
+  if (metaError && activeTab !== 'landing') {
     return (
       <div className="mx-auto max-w-xl p-8 text-center">
         <h1 className="font-serif-display text-3xl text-[#141413]">Backend Connection Error</h1>
@@ -329,56 +336,66 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F2EC] text-[#141413]">
+    <div className="min-h-screen bg-[#F6F4EF] text-[#141413]">
       <Navbar
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        meta={meta}
-        borough={draftForm?.borough || 'Manhattan'}
-        neighbourhood={draftForm?.neighbourhood || 'Midtown'}
-        coords={currentCoords}
+        activeView={activeTab}
+        onSelectView={handleSelectView}
       />
 
-      {!draftForm ? (
-        <main className="mx-auto max-w-[1320px] px-4 pt-10 sm:px-6">
-          <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-10 text-center">
-            <div className="font-mono-label text-xs uppercase tracking-widest text-[#7A756C]">
-              Loading CatBoost Engine &amp; 21,515 NYC Listings...
-            </div>
-          </div>
-        </main>
-      ) : activeTab === 'studio' ? (
-        <PricingStudio
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {activeTab === 'landing' ? (
+            <LandingPage onNavigateTab={handleSelectView} />
+          ) : !draftForm ? (
+            <main className="mx-auto max-w-[1320px] px-4 pt-10 sm:px-6">
+              <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-10 text-center">
+                <div className="font-mono-label text-xs uppercase tracking-widest text-[#7A756C]">
+                  Loading Pricing Engine &amp; NYC Listings...
+                </div>
+              </div>
+            </main>
+          ) : activeTab === 'studio' ? (
+            <PricingStudio
+              meta={meta}
+              form={draftForm}
+              onUpdateForm={handleUpdateForm}
+              onToggleAmenity={handleToggleAmenity}
+              onPredict={handlePredictClick}
+              isDirty={isDirty}
+              prediction={prediction}
+              loading={predictLoading}
+              error={predictError}
+              onViewAllComps={() => handleSelectView('comps')}
+            />
+          ) : activeTab === 'comps' ? (
+            <CompsDossier
+              form={draftForm}
+              basePrediction={prediction}
+              onDossierDataChange={setDossierData}
+              onExportCsv={handleExportDossierCsv}
+            />
+          ) : activeTab === 'market' ? (
+            <MarketAnalytics form={draftForm} onMarketDataChange={setMarketData} />
+          ) : (
+            <ModelValidation onValidationDataChange={setValidationData} />
+          )}
+        </motion.div>
+      </AnimatePresence>
+
+      {activeTab !== 'landing' && (
+        <ProofFooter
           meta={meta}
-          form={draftForm}
-          onUpdateForm={handleUpdateForm}
-          onToggleAmenity={handleToggleAmenity}
-          onPredict={handlePredictClick}
-          isDirty={isDirty}
-          prediction={prediction}
-          loading={predictLoading}
-          error={predictError}
-          onViewAllComps={() => setActiveTab('comps')}
+          onExportCsv={handleFooterExport}
+          exportLabel={footerExportConfig.label}
+          canExport={footerExportConfig.canExport}
         />
-      ) : activeTab === 'comps' ? (
-        <CompsDossier
-          form={draftForm}
-          basePrediction={prediction}
-          onDossierDataChange={setDossierData}
-          onExportCsv={handleExportDossierCsv}
-        />
-      ) : activeTab === 'market' ? (
-        <MarketAnalytics form={draftForm} onMarketDataChange={setMarketData} />
-      ) : (
-        <ModelValidation onValidationDataChange={setValidationData} />
       )}
-
-      <ProofFooter
-        meta={meta}
-        onExportCsv={handleFooterExport}
-        exportLabel={footerExportConfig.label}
-        canExport={footerExportConfig.canExport}
-      />
     </div>
   )
 }

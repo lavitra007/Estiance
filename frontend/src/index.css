@@ -2,9 +2,10 @@
 
 @layer base {
   body {
-    background-color: #F5F2EC;
+    background-color: #F6F4EF;
     color: #141413;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
   }
 }
 
@@ -14,6 +15,38 @@
 
 .font-mono-label {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Masked upward hero reveal */
+@keyframes estiance-mask-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.estiance-reveal-line {
+  animation: estiance-mask-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth page/tab transition */
+@keyframes estiance-view-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.estiance-view-enter {
+  animation: estiance-view-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Custom Range Slider */
@@ -32,7 +65,7 @@ input[type="range"].estiance-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #D96B38;
+  background: #D96B27;
   border: 2.5px solid #FFFFFF;
   box-shadow: 0 1px 4px rgba(20, 20, 19, 0.28);
   cursor: pointer;
@@ -42,7 +75,7 @@ input[type="range"].estiance-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #D96B38;
+  background: #D96B27;
   border: 2.5px solid #FFFFFF;
   box-shadow: 0 1px 4px rgba(20, 20, 19, 0.28);
   cursor: pointer;
