@@ -677,7 +677,7 @@ export default function LandingPage({ onNavigateTab }) {
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
-                  01 / YOUR HOME
+                  YOUR HOME
                 </span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8F4] text-[#141413]">
                   <Home className="h-3.5 w-3.5 text-[#D96B27]" />
@@ -702,7 +702,7 @@ export default function LandingPage({ onNavigateTab }) {
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
-                  02 / YOUR AMENITIES
+                  YOUR AMENITIES
                 </span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FDF3EE] text-[#D96B27]">
                   <Sparkles className="h-3.5 w-3.5" />
@@ -733,7 +733,7 @@ export default function LandingPage({ onNavigateTab }) {
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
-                  03 / YOUR AREA
+                  YOUR AREA
                 </span>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[#D96B27]">
                   <MapPin className="h-3.5 w-3.5" />
@@ -982,39 +982,18 @@ export default function LandingPage({ onNavigateTab }) {
         style={{ y: footerY, opacity: footerOpacity }}
         className="mx-auto max-w-[1320px] px-4 pt-4 pb-6 sm:px-6 sm:pb-8 will-change-transform"
       >
-        <div className="flex flex-col items-start justify-between gap-6 border-t border-[#E8E3D9] pt-8 sm:flex-row sm:items-center">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#141413] font-serif-display text-sm font-semibold text-white">
-                e
-              </span>
-              <span className="font-mono-label text-xs font-semibold tracking-[0.16em] text-[#141413]">
-                ESTIANCE
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-[#5C5953]">Smart nightly pricing made simple.</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono-label text-xs text-[#5C5953]">
-            {PORTAL_CARDS.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => onNavigateTab(c.id)}
-                className="transition hover:text-[#D96B27] cursor-pointer"
-              >
-                {c.tabName}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col items-center border-t border-[#E8E3D9] pt-8 text-center sm:pt-10">
+          <p className="font-serif-display text-xl italic tracking-tight text-[#5C5953] sm:text-2xl">
+            Smart nightly pricing made simple.
+          </p>
         </div>
 
         {/* Big Faded Editorial Watermark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mt-6 select-none overflow-hidden text-center sm:mt-8"
+          className="pointer-events-none mt-4 select-none overflow-hidden text-center sm:mt-6"
         >
-          <span className="block bg-gradient-to-b from-[#141413]/[0.1] via-[#141413]/[0.05] to-transparent bg-clip-text font-serif-display text-[19vw] leading-[0.82] tracking-[0.06em] text-transparent sm:text-[15vw] lg:text-[12.25rem]">
+          <span className="block bg-gradient-to-b from-[#141413]/[0.11] via-[#141413]/[0.05] to-transparent bg-clip-text font-serif-display text-[19vw] leading-[0.82] tracking-[0.06em] text-transparent sm:text-[15vw] lg:text-[12.25rem]">
             ESTIANCE
           </span>
         </div>
