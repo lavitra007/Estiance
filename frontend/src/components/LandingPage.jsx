@@ -8,7 +8,7 @@ import {
   useTransform,
   useVelocity,
 } from 'framer-motion'
-import { ArrowRight, Home, Sparkles } from 'lucide-react'
+import { ArrowRight, Home, MapPin, Sparkles } from 'lucide-react'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 
 const STATEMENT_SEGMENTS = [
@@ -163,36 +163,14 @@ function PortalDeckCard({
   idx,
   portalsProgress,
   onNavigateTab,
-  isCompactDeck,
   prefersReducedMotion,
 }) {
   const [hovered, setHovered] = useState(false)
 
-  const x = useTransform(
-    portalsProgress,
-    [0.05, 0.8],
-    isCompactDeck || prefersReducedMotion ? [0, 0] : [(1.5 - idx) * 38, 0]
-  )
-  const y = useTransform(
-    portalsProgress,
-    [0.05, 0.8],
-    prefersReducedMotion ? [0, 0] : isCompactDeck ? [16, 0] : [idx * 12, 0]
-  )
-  const rotate = useTransform(
-    portalsProgress,
-    [0.05, 0.8],
-    isCompactDeck || prefersReducedMotion ? [0, 0] : [(idx - 1.5) * 4.5, 0]
-  )
-  const scale = useTransform(
-    portalsProgress,
-    [0.05, 0.8],
-    prefersReducedMotion ? [1, 1] : [isCompactDeck ? 0.96 : 0.92, 1]
-  )
-
-  const pathLength = useTransform(portalsProgress, [0.1, 0.85], [0, 1])
-  const dotX = useTransform(portalsProgress, [0.1, 0.85], [18, 134])
-  const dotY = useTransform(portalsProgress, [0.1, 0.85], [56, 22])
-  const layerGap = useTransform(portalsProgress, [0.1, 0.85], [2, 7])
+  const pathLength = useTransform(portalsProgress, [0.05, 0.55], [0, 1])
+  const dotX = useTransform(portalsProgress, [0.05, 0.55], [18, 134])
+  const dotY = useTransform(portalsProgress, [0.05, 0.55], [56, 22])
+  const layerGap = useTransform(portalsProgress, [0.05, 0.55], [2, 7])
 
   return (
     <motion.button
@@ -200,10 +178,15 @@ function PortalDeckCard({
       onClick={() => onNavigateTab(card.id)}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
       whileHover={prefersReducedMotion ? undefined : { y: -6 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-      style={{ x, y, rotate, scale }}
-      className={`group flex flex-col justify-between rounded-[22px] border bg-white p-4 text-left transition-[box-shadow,border-color] duration-300 cursor-pointer will-change-transform sm:p-5 ${
+      transition={{
+        opacity: { duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] },
+        y: { duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] },
+      }}
+      className={`group flex h-full flex-col justify-between rounded-[22px] border bg-white p-4 text-left transition-[box-shadow,border-color] duration-300 cursor-pointer will-change-transform sm:p-5 ${
         hovered
           ? 'border-[#D96B27] shadow-[0_14px_34px_rgba(217,107,39,0.16)]'
           : 'border-[#E8E3D9] shadow-[0_4px_16px_rgba(20,20,19,0.04)]'
@@ -339,7 +322,6 @@ function HouseBounceIcon({ progress, start, end }) {
 export default function LandingPage({ onNavigateTab }) {
   const lenisRef = useRef(null)
   const isMobile = useMediaQuery('(max-width: 767px)')
-  const isCompactDeck = useMediaQuery('(max-width: 1023px)')
   const hasFinePointer = useMediaQuery('(pointer: fine)')
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const disableComplexMotion = isMobile || prefersReducedMotion
@@ -688,31 +670,88 @@ export default function LandingPage({ onNavigateTab }) {
           ))}
         </p>
 
-        {/* 3 Super-Short Captions Underneath */}
-        <div className="mt-10 grid grid-cols-1 gap-5 border-t border-[#E8E3D9] pt-7 sm:mt-14 sm:gap-6 sm:pt-8 md:grid-cols-3">
-          <div>
-            <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
-              01 / YOUR HOME
+        {/* 3 Reimagined Tactile Signal Pillar Cards */}
+        <div className="mt-10 grid grid-cols-1 gap-3.5 sm:mt-14 md:grid-cols-3 md:gap-4">
+          {/* Pillar 01: Your Home */}
+          <div className="flex flex-col justify-between rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_4px_16px_rgba(20,20,19,0.03)] transition hover:border-[#D96B27]/50">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
+                  01 / YOUR HOME
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FAF8F4] text-[#141413]">
+                  <Home className="h-3.5 w-3.5 text-[#D96B27]" />
+                </span>
+              </div>
+              <h3 className="mt-2.5 font-serif-display text-2xl text-[#141413]">
+                Space &amp; Layout
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#5C5953]">
+                Size, rooms, and layout compared with similar places.
+              </p>
             </div>
-            <p className="mt-1.5 text-sm text-[#5C5953]">
-              Size, rooms, and layout compared with similar places.
-            </p>
+            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#EFECE5] pt-3.5 font-mono-label text-[10px] text-[#5C5953]">
+              <span className="rounded-md bg-[#F6F4EF] px-2 py-1">Entire Home</span>
+              <span className="rounded-md bg-[#F6F4EF] px-2 py-1">2 Guests</span>
+              <span className="rounded-md bg-[#F6F4EF] px-2 py-1">1BR · 1BA</span>
+            </div>
           </div>
-          <div>
-            <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
-              02 / YOUR AMENITIES
+
+          {/* Pillar 02: Your Amenities */}
+          <div className="flex flex-col justify-between rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_4px_16px_rgba(20,20,19,0.03)] transition hover:border-[#D96B27]/50">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
+                  02 / YOUR AMENITIES
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FDF3EE] text-[#D96B27]">
+                  <Sparkles className="h-3.5 w-3.5" />
+                </span>
+              </div>
+              <h3 className="mt-2.5 font-serif-display text-2xl text-[#141413]">
+                Real Feature Lift
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#5C5953]">
+                See which features actually let you charge more.
+              </p>
             </div>
-            <p className="mt-1.5 text-sm text-[#5C5953]">
-              See which features actually let you charge more.
-            </p>
+            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#EFECE5] pt-3.5 font-mono-label text-[10px]">
+              <span className="rounded-md bg-[#FDF3EE] px-2 py-1 font-semibold text-[#D96B27]">
+                Washer +$16
+              </span>
+              <span className="rounded-md bg-[#FDF3EE] px-2 py-1 font-semibold text-[#D96B27]">
+                Balcony +$14
+              </span>
+              <span className="rounded-md bg-[#F6F4EF] px-2 py-1 text-[#5C5953]">
+                Workspace +$9
+              </span>
+            </div>
           </div>
-          <div>
-            <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
-              03 / YOUR AREA
+
+          {/* Pillar 03: Your Area */}
+          <div className="flex flex-col justify-between rounded-[20px] bg-[#141413] p-5 text-[#F6F4EF] shadow-[0_10px_24px_rgba(20,20,19,0.12)]">
+            <div>
+              <div className="flex items-center justify-between">
+                <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
+                  03 / YOUR AREA
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[#D96B27]">
+                  <MapPin className="h-3.5 w-3.5" />
+                </span>
+              </div>
+              <h3 className="mt-2.5 font-serif-display text-2xl text-white">
+                Local Neighbors
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#C9C2B6]">
+                Always matched with real stays in your neighborhood.
+              </p>
             </div>
-            <p className="mt-1.5 text-sm text-[#5C5953]">
-              Always matched with real stays in your neighborhood.
-            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 font-mono-label text-[10px] text-[#A8A39B]">
+              <span>Haversine ≤ 2.0 km</span>
+              <span className="rounded-full bg-[#D96B27] px-2 py-0.5 text-[9px] font-semibold text-white">
+                0% HOST SPAM
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -748,31 +787,61 @@ export default function LandingPage({ onNavigateTab }) {
 
         {/* Interactive Graph Card */}
         <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_6px_24px_rgba(20,20,19,0.04)] sm:rounded-[26px] sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* 5 Simple Toggle Pills */}
-            <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          {/* Clean Live Feature + Price Readout Header */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFECE5] pb-4">
+            <div>
+              <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
+                Selected Feature
+              </div>
+              <div className="mt-0.5 flex items-center gap-2">
+                <span className="font-serif-display text-2xl text-[#141413] sm:text-3xl">
+                  {activeConfig.label}
+                </span>
+                <span className="rounded-full bg-[#FDF3EE] px-2 py-0.5 font-mono-label text-[10px] font-semibold text-[#D96B27]">
+                  +${activeConfig.boost}/nt
+                </span>
+              </div>
+            </div>
+
+            <div className="text-right">
+              <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
+                Estimated Rate
+              </div>
+              <div className="mt-0.5 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
+                <span className="text-[#D96B27]">${activeConfig.price}</span>
+                <span className="ml-1 font-mono-label text-xs font-normal text-[#7A756C]">
+                  / night
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Uncluttered Single-Rail Segmented Selector (Swipeable on Phone, Centered Dock on Tablet/Desktop) */}
+          <div className="mt-4">
+            <div
+              className="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl bg-[#F6F4EF] p-1.5 snap-x sm:inline-flex sm:flex-wrap sm:rounded-full"
+              role="tablist"
+              aria-label="Preview feature toggles"
+            >
               {GRAPH_TOGGLES.map((item) => {
                 const active = activeToggle === item.id
                 return (
                   <button
                     key={item.id}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setActiveToggle(item.id)}
-                    className={`rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer sm:px-4 ${
+                    className={`shrink-0 snap-start whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition cursor-pointer sm:rounded-full sm:px-4 ${
                       active
                         ? 'bg-[#D96B27] text-white shadow-sm'
-                        : 'border border-[#E8E3D9] bg-[#F6F4EF] text-[#141413] hover:border-[#141413]'
+                        : 'text-[#5C5953] hover:bg-white hover:text-[#141413]'
                     }`}
                   >
                     {item.label}
                   </button>
                 )
               })}
-            </div>
-
-            <div className="w-full rounded-full border border-[#E8E3D9] bg-[#FAF8F4] px-4 py-1.5 text-center font-mono-label text-xs font-semibold text-[#141413] sm:w-auto sm:text-left">
-              With {activeConfig.label}:{' '}
-              <span className="text-[#D96B27]">${activeConfig.price} / night</span>
             </div>
           </div>
 
@@ -833,7 +902,7 @@ export default function LandingPage({ onNavigateTab }) {
           </span>
         </div>
 
-        {/* 4-Card Deck that fans out from stacked 3D deck on scroll */}
+        {/* 4-Card Deck aligned level across all viewports */}
         <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
           {PORTAL_CARDS.map((card, idx) => (
             <PortalDeckCard
@@ -842,7 +911,6 @@ export default function LandingPage({ onNavigateTab }) {
               idx={idx}
               portalsProgress={portalsProgress}
               onNavigateTab={onNavigateTab}
-              isCompactDeck={isCompactDeck}
               prefersReducedMotion={prefersReducedMotion}
             />
           ))}
@@ -912,7 +980,7 @@ export default function LandingPage({ onNavigateTab }) {
       {/* Curtain-Reveal Minimal Footer */}
       <motion.footer
         style={{ y: footerY, opacity: footerOpacity }}
-        className="mx-auto max-w-[1320px] px-4 pt-4 pb-12 sm:px-6 will-change-transform"
+        className="mx-auto max-w-[1320px] px-4 pt-4 pb-6 sm:px-6 sm:pb-8 will-change-transform"
       >
         <div className="flex flex-col items-start justify-between gap-6 border-t border-[#E8E3D9] pt-8 sm:flex-row sm:items-center">
           <div>
@@ -927,7 +995,7 @@ export default function LandingPage({ onNavigateTab }) {
             <p className="mt-2 text-sm text-[#5C5953]">Smart nightly pricing made simple.</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono-label text-xs text-[#5C5953]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono-label text-xs text-[#5C5953]">
             {PORTAL_CARDS.map((c) => (
               <button
                 key={c.id}
@@ -939,6 +1007,16 @@ export default function LandingPage({ onNavigateTab }) {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Big Faded Editorial Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-6 select-none overflow-hidden text-center sm:mt-8"
+        >
+          <span className="block bg-gradient-to-b from-[#141413]/[0.1] via-[#141413]/[0.05] to-transparent bg-clip-text font-serif-display text-[19vw] leading-[0.82] tracking-[0.06em] text-transparent sm:text-[15vw] lg:text-[12.25rem]">
+            ESTIANCE
+          </span>
         </div>
       </motion.footer>
     </div>

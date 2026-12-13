@@ -157,72 +157,72 @@ export default function ModelValidation({ onValidationDataChange }) {
       )}
 
       {/* Top 4 Validation KPI Cards */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               01 / GROUPKFOLD CV RMSE
             </span>
-            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-[#6B675E]">
+            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-[#6B675E] sm:text-[9px]">
               {data?.cv_folds ?? 5} FOLDS
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             ${data ? data.cv_log_rmse.toFixed(2) : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             5-Fold GroupKFold mean RMSE ($)
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               02 / HOLDOUT R²
             </span>
-            <span className="rounded-full bg-[#FDF3EE] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-[#D96B38]">
+            <span className="rounded-full bg-[#FDF3EE] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-[#D96B38] sm:text-[9px]">
               HOLDOUT
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {data ? data.holdout_r2.toFixed(4) : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#D96B38]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#D96B38] sm:text-[11px]">
             {funnel ? `${funnel.host_overlap_pct.toFixed(2)}% host leakage verified` : '0.00% host overlap'}
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               03 / MEDIAN ABS % ERROR
             </span>
-            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-[#6B675E]">
+            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-[#6B675E] sm:text-[9px]">
               ROBUST
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {data ? `${data.holdout_mdape_pct.toFixed(2)}%` : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             Holdout MAE: ${data ? data.holdout_mae_usd.toFixed(2) : '—'}
           </div>
         </div>
 
         {/* Dark Calibrated Coverage Card */}
-        <div className="rounded-[20px] bg-[#141413] p-4 text-[#F5F2EC] shadow-md sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#A8A39B]">
+        <div className="rounded-[20px] bg-[#141413] p-3.5 text-[#F5F2EC] shadow-md sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#A8A39B] sm:text-[10px]">
               04 / CALIBRATED COVERAGE
             </span>
-            <span className="rounded-full bg-[#D96B38] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-white">
+            <span className="rounded-full bg-[#D96B38] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-white sm:text-[9px]">
               EMPIRICAL
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {data ? `${data.calibrated_coverage_pct.toFixed(1)}%` : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#D96B38]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#D96B38] sm:text-[11px]">
             {data
               ? `Multipliers: ${data.fair_range_low_mult}× to ${data.fair_range_high_mult}×`
               : 'Calibrated holdout interval'}

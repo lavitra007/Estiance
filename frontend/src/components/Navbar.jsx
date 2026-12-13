@@ -167,69 +167,80 @@ export default function Navbar({ activeView, onSelectView }) {
         )}
       </motion.div>
 
-      {/* Mobile Dropdown Navigation Drawer (< md) */}
+      {/* Mobile Dropdown Navigation Drawer (< md) - floats over page content */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Mobile navigation"
-            className="mx-auto mt-2 max-w-[1320px] rounded-[22px] border border-white/10 bg-[#141413]/98 p-2.5 text-[#F6F4EF] shadow-[0_18px_40px_rgba(20,20,19,0.28)] backdrop-blur-md md:hidden"
-          >
-            <div className="flex flex-col gap-1">
-              <button
-                type="button"
-                onClick={() => handleMobileSelect('landing')}
-                className={`flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
-                  isLanding
-                    ? 'bg-[#D96B27] text-white'
-                    : 'text-[#E8E3D9] hover:bg-white/10'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <Home className="h-4 w-4 shrink-0" />
-                  <span className="text-sm font-semibold">Overview</span>
-                </span>
-                <span
-                  className={`font-mono-label text-[10px] uppercase tracking-wider ${
-                    isLanding ? 'text-white/90' : 'text-[#A8A39B]'
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              aria-hidden="true"
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 -z-10 bg-[#141413]/20 backdrop-blur-[1px] md:hidden"
+            />
+            <motion.nav
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              aria-label="Mobile navigation"
+              className="absolute inset-x-3 top-full z-50 mt-2 mx-auto max-w-[1320px] rounded-[22px] border border-white/10 bg-[#141413]/98 p-2.5 text-[#F6F4EF] shadow-[0_18px_40px_rgba(20,20,19,0.32)] backdrop-blur-md sm:inset-x-6 md:hidden"
+            >
+              <div className="flex flex-col gap-1">
+                <button
+                  type="button"
+                  onClick={() => handleMobileSelect('landing')}
+                  className={`flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
+                    isLanding
+                      ? 'bg-[#D96B27] text-white'
+                      : 'text-[#E8E3D9] hover:bg-white/10'
                   }`}
                 >
-                  Home
-                </span>
-              </button>
-
-              {TABS.map((tab) => {
-                const active = activeView === tab.id
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleMobileSelect(tab.id)}
-                    className={`flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
-                      active
-                        ? 'bg-[#D96B27] text-white'
-                        : 'text-[#E8E3D9] hover:bg-white/10'
+                  <span className="flex items-center gap-2.5">
+                    <Home className="h-4 w-4 shrink-0" />
+                    <span className="text-sm font-semibold">Overview</span>
+                  </span>
+                  <span
+                    className={`font-mono-label text-[10px] uppercase tracking-wider ${
+                      isLanding ? 'text-white/90' : 'text-[#A8A39B]'
                     }`}
                   >
-                    <div>
-                      <div className="text-sm font-semibold">{tab.label}</div>
-                      <div
-                        className={`text-[11px] ${
-                          active ? 'text-white/85' : 'text-[#A8A39B]'
-                        }`}
-                      >
-                        {tab.hint}
+                    Home
+                  </span>
+                </button>
+
+                {TABS.map((tab) => {
+                  const active = activeView === tab.id
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => handleMobileSelect(tab.id)}
+                      className={`flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
+                        active
+                          ? 'bg-[#D96B27] text-white'
+                          : 'text-[#E8E3D9] hover:bg-white/10'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-sm font-semibold">{tab.label}</div>
+                        <div
+                          className={`text-[11px] ${
+                            active ? 'text-white/85' : 'text-[#A8A39B]'
+                          }`}
+                        >
+                          {tab.hint}
+                        </div>
                       </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 opacity-80" />
-                  </button>
-                )
-              })}
-            </div>
-          </motion.nav>
+                      <ArrowRight className="h-4 w-4 shrink-0 opacity-80" />
+                    </button>
+                  )
+                })}
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>

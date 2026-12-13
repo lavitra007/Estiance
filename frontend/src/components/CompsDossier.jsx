@@ -140,82 +140,82 @@ export default function CompsDossier({
       )}
 
       {/* Top 4 Real KPI Cards */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               01 / AVG COMP RATE
             </span>
-            <span className="rounded-full bg-[#FDF3EE] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-[#D96B38]">
+            <span className="rounded-full bg-[#FDF3EE] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-[#D96B38] sm:text-[9px]">
               ACTIVE
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             ${compsMeta ? Math.round(compsMeta.comp_avg_price).toLocaleString() : '—'}
-            <span className="ml-1 text-sm font-normal text-[#7A756C]">/ nt</span>
+            <span className="ml-1 text-xs font-normal text-[#7A756C] sm:text-sm">/ nt</span>
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             {compsMeta
               ? `Spread: $${Math.round(compsMeta.comp_min_price)} to $${Math.round(compsMeta.comp_max_price)}`
               : 'Loading spread...'}
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               02 / MEDIAN DISTANCE
             </span>
-            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-[#6B675E]">
+            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-[#6B675E] sm:text-[9px]">
               HAVERSINE
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {compsMeta ? compsMeta.comp_median_distance_km.toFixed(2) : '—'}
-            <span className="ml-1 text-sm font-normal text-[#7A756C]">km</span>
+            <span className="ml-1 text-xs font-normal text-[#7A756C] sm:text-sm">km</span>
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             Radius filter: ≤ {radiusKm.toFixed(2)} km
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               03 / UNIQUE HOST RATIO
             </span>
-            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[9px] font-semibold text-[#6B675E]">
+            <span className="rounded-full bg-[#FAF8F4] px-2 py-0.5 font-mono-label text-[8px] font-semibold text-[#6B675E] sm:text-[9px]">
               RATIO
             </span>
           </div>
           <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {compsMeta ? `${compsMeta.dedup_ratio_pct.toFixed(1)}%` : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             {compsMeta
               ? `${compsMeta.unique_pool_count} unique / ${compsMeta.raw_pool_count} raw units`
               : 'Analyzing hosts...'}
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
-          <div className="flex items-center justify-between">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-1">
+            <span className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
               04 / FILTER POSTURE
             </span>
             <span
-              className={`rounded-full px-2 py-0.5 font-mono-label text-[9px] font-semibold ${
+              className={`rounded-full px-2 py-0.5 font-mono-label text-[8px] font-semibold sm:text-[9px] ${
                 dedupHost ? 'bg-[#FDF3EE] text-[#D96B38]' : 'bg-[#FAF8F4] text-[#6B675E]'
               }`}
             >
               {dedupHost ? 'ENFORCED' : 'RAW POOL'}
             </span>
           </div>
-          <div className="mt-2 flex items-center gap-2 font-sans text-xl font-bold tracking-tight text-[#141413]">
-            <ShieldCheck className="h-5 w-5 shrink-0 text-[#D96B38]" />
+          <div className="mt-2 flex items-center gap-1.5 font-sans text-base font-bold leading-snug tracking-tight text-[#141413] sm:gap-2 sm:text-xl">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#D96B38] sm:h-5 sm:w-5" />
             <span>{dedupHost ? 'Deduplication Active' : 'Raw Unfiltered Pool'}</span>
           </div>
-          <div className="mt-2.5 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             {compsMeta
               ? dedupHost
                 ? `${compsMeta.hidden_duplicates} multi-listing units hidden`
