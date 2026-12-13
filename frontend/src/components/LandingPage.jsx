@@ -9,6 +9,7 @@ import {
   useVelocity,
 } from 'framer-motion'
 import { ArrowRight, Home, Sparkles } from 'lucide-react'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 
 const STATEMENT_SEGMENTS = [
   { text: 'Most', kind: 'word' },
@@ -72,23 +73,31 @@ const PORTAL_CARDS = [
   },
 ]
 
-function StatementSegment({ seg, idx, total, progress }) {
+function StatementSegment({ seg, idx, total, progress, isMobile, prefersReducedMotion }) {
   const start = (idx / total) * 0.72
   const end = Math.min(1, start + 0.28)
-  const opacity = useTransform(progress, [start, end], [0.22, 1])
+  const opacity = useTransform(progress, [start, end], [prefersReducedMotion ? 1 : 0.22, 1])
   const pillScale = useSpring(
-    useTransform(progress, [Math.max(0, start - 0.05), Math.min(1, end + 0.1)], [0.9, 1.04]),
+    useTransform(
+      progress,
+      [Math.max(0, start - 0.05), Math.min(1, end + 0.1)],
+      prefersReducedMotion ? [1, 1] : [0.92, 1.03]
+    ),
     { stiffness: 280, damping: 22 }
   )
   const pillPadX = useSpring(
-    useTransform(progress, [Math.max(0, start - 0.05), Math.min(1, end + 0.1)], [8, 18]),
+    useTransform(
+      progress,
+      [Math.max(0, start - 0.05), Math.min(1, end + 0.1)],
+      isMobile ? [7, 12] : [8, 18]
+    ),
     { stiffness: 280, damping: 22 }
   )
 
   if (seg.kind === 'pill-light') {
     return (
       <motion.span
-        className="mx-1.5 inline-flex items-center gap-1.5 rounded-2xl border border-[#E0DAD0] bg-white py-1 align-baseline italic text-[#D96B27] shadow-xs will-change-transform"
+        className="mx-1 inline-flex items-center gap-1.5 rounded-xl border border-[#E0DAD0] bg-white py-0.5 align-baseline italic text-[#D96B27] shadow-xs will-change-transform sm:mx-1.5 sm:rounded-2xl sm:py-1"
         style={{
           opacity,
           scale: pillScale,
@@ -96,7 +105,7 @@ function StatementSegment({ seg, idx, total, progress }) {
           paddingRight: pillPadX,
         }}
       >
-        <span className="h-2 w-2 rounded-full bg-[#D96B27]" />
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D96B27] sm:h-2 sm:w-2" />
         <span>{seg.text}</span>
       </motion.span>
     )
@@ -105,7 +114,7 @@ function StatementSegment({ seg, idx, total, progress }) {
   if (seg.kind === 'pill-dark') {
     return (
       <motion.span
-        className="mx-1.5 inline-flex items-center gap-2 rounded-2xl bg-[#141413] py-1 align-baseline text-white shadow-md will-change-transform"
+        className="mx-1 inline-flex items-center gap-1.5 rounded-xl bg-[#141413] py-0.5 align-baseline text-white shadow-md will-change-transform sm:mx-1.5 sm:gap-2 sm:rounded-2xl sm:py-1"
         style={{
           opacity,
           scale: pillScale,
@@ -113,14 +122,14 @@ function StatementSegment({ seg, idx, total, progress }) {
           paddingRight: pillPadX,
         }}
       >
-        <span className="h-2 w-2 rounded-full bg-[#D96B27]" />
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D96B27] sm:h-2 sm:w-2" />
         <span>{seg.text}</span>
       </motion.span>
     )
   }
 
   return (
-    <motion.span className="mr-2.5 inline-block" style={{ opacity }}>
+    <motion.span className="mr-1.5 inline-block sm:mr-2.5" style={{ opacity }}>
       {seg.text}
     </motion.span>
   )
@@ -149,13 +158,36 @@ function ScrollBarItem({ bar, graphProgress, ripplePhase }) {
   )
 }
 
-function PortalDeckCard({ card, idx, portalsProgress, onNavigateTab }) {
+function PortalDeckCard({
+  card,
+  idx,
+  portalsProgress,
+  onNavigateTab,
+  isCompactDeck,
+  prefersReducedMotion,
+}) {
   const [hovered, setHovered] = useState(false)
 
-  const x = useTransform(portalsProgress, [0.05, 0.8], [(1.5 - idx) * 38, 0])
-  const y = useTransform(portalsProgress, [0.05, 0.8], [idx * 12, 0])
-  const rotate = useTransform(portalsProgress, [0.05, 0.8], [(idx - 1.5) * 4.5, 0])
-  const scale = useTransform(portalsProgress, [0.05, 0.8], [0.92, 1])
+  const x = useTransform(
+    portalsProgress,
+    [0.05, 0.8],
+    isCompactDeck || prefersReducedMotion ? [0, 0] : [(1.5 - idx) * 38, 0]
+  )
+  const y = useTransform(
+    portalsProgress,
+    [0.05, 0.8],
+    prefersReducedMotion ? [0, 0] : isCompactDeck ? [16, 0] : [idx * 12, 0]
+  )
+  const rotate = useTransform(
+    portalsProgress,
+    [0.05, 0.8],
+    isCompactDeck || prefersReducedMotion ? [0, 0] : [(idx - 1.5) * 4.5, 0]
+  )
+  const scale = useTransform(
+    portalsProgress,
+    [0.05, 0.8],
+    prefersReducedMotion ? [1, 1] : [isCompactDeck ? 0.96 : 0.92, 1]
+  )
 
   const pathLength = useTransform(portalsProgress, [0.1, 0.85], [0, 1])
   const dotX = useTransform(portalsProgress, [0.1, 0.85], [18, 134])
@@ -168,25 +200,25 @@ function PortalDeckCard({ card, idx, portalsProgress, onNavigateTab }) {
       onClick={() => onNavigateTab(card.id)}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      whileHover={{ y: -8 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -6 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
       style={{ x, y, rotate, scale }}
-      className={`group flex flex-col justify-between rounded-[22px] border bg-white p-5 text-left transition-[box-shadow,border-color] duration-300 cursor-pointer will-change-transform ${
+      className={`group flex flex-col justify-between rounded-[22px] border bg-white p-4 text-left transition-[box-shadow,border-color] duration-300 cursor-pointer will-change-transform sm:p-5 ${
         hovered
           ? 'border-[#D96B27] shadow-[0_14px_34px_rgba(217,107,39,0.16)]'
           : 'border-[#E8E3D9] shadow-[0_4px_16px_rgba(20,20,19,0.04)]'
       }`}
     >
       <div>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
           <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#7A756C]">
             {card.num} / {card.tabName}
           </span>
           <span
-            className={`rounded-full px-2.5 py-0.5 font-mono-label text-[10px] font-semibold transition-all duration-300 ${
+            className={`shrink-0 rounded-full px-2 py-0.5 font-mono-label text-[10px] font-semibold transition-all duration-300 sm:px-2.5 ${
               hovered
                 ? 'translate-x-0 bg-[#D96B27] text-white opacity-100'
-                : 'translate-x-1 bg-[#F6F4EF] text-[#7A756C] opacity-75'
+                : 'bg-[#F6F4EF] text-[#7A756C] opacity-90 sm:translate-x-1 sm:opacity-75'
             }`}
           >
             Open Tab →
@@ -217,7 +249,7 @@ function PortalDeckCard({ card, idx, portalsProgress, onNavigateTab }) {
           )}
 
           {card.id === 'comps' && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 xl:gap-2">
               {[0, 1, 2, 3, 4].map((hIdx) => {
                 const start = 0.08 + hIdx * 0.1
                 const end = Math.min(1, start + 0.35)
@@ -297,18 +329,24 @@ function HouseBounceIcon({ progress, start, end }) {
   return (
     <motion.span
       style={{ opacity, y, scale }}
-      className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D96B27] text-white shadow-xs will-change-transform"
+      className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#D96B27] text-white shadow-xs will-change-transform sm:h-7 sm:w-7 sm:rounded-xl xl:h-8 xl:w-8"
     >
-      <Home className="h-4 w-4" />
+      <Home className="h-3.5 w-3.5 xl:h-4 xl:w-4" />
     </motion.span>
   )
 }
 
 export default function LandingPage({ onNavigateTab }) {
   const lenisRef = useRef(null)
+  const isMobile = useMediaQuery('(max-width: 767px)')
+  const isCompactDeck = useMediaQuery('(max-width: 1023px)')
+  const hasFinePointer = useMediaQuery('(pointer: fine)')
+  const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const disableComplexMotion = isMobile || prefersReducedMotion
 
   // Lenis inertial smooth scrolling
   useEffect(() => {
+    if (prefersReducedMotion) return
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
@@ -328,38 +366,53 @@ export default function LandingPage({ onNavigateTab }) {
       lenis.destroy()
       lenisRef.current = null
     }
-  }, [])
+  }, [prefersReducedMotion])
 
   // Global scroll + velocity
   const { scrollY } = useScroll()
   const smoothScrollY = useSpring(scrollY, { stiffness: 180, damping: 28 })
   const scrollVelocity = useVelocity(scrollY)
   const smoothVelocity = useSpring(scrollVelocity, { stiffness: 200, damping: 30 })
-  const velocitySkew = useTransform(smoothVelocity, [-2000, 0, 2000], [-2.5, 0, 2.5])
+  const velocitySkew = useTransform(
+    smoothVelocity,
+    [-2000, 0, 2000],
+    disableComplexMotion ? [0, 0, 0] : [-2.5, 0, 2.5]
+  )
 
-  // Cursor 3D tilt values
+  // Cursor 3D tilt values (desktop fine pointer only)
   const cursorX = useMotionValue(0)
   const cursorY = useMotionValue(0)
-  const tiltX = useSpring(useTransform(cursorY, [-1, 1], [6, -6]), { stiffness: 220, damping: 24 })
-  const tiltY = useSpring(useTransform(cursorX, [-1, 1], [-7, 7]), { stiffness: 220, damping: 24 })
+  const tiltX = useSpring(
+    useTransform(cursorY, [-1, 1], hasFinePointer && !prefersReducedMotion ? [6, -6] : [0, 0]),
+    { stiffness: 220, damping: 24 }
+  )
+  const tiltY = useSpring(
+    useTransform(cursorX, [-1, 1], hasFinePointer && !prefersReducedMotion ? [-7, 7] : [0, 0]),
+    { stiffness: 220, damping: 24 }
+  )
 
   useEffect(() => {
+    if (!hasFinePointer || prefersReducedMotion) {
+      cursorX.set(0)
+      cursorY.set(0)
+      return
+    }
     const onMove = (e) => {
       cursorX.set((e.clientX / Math.max(1, window.innerWidth)) * 2 - 1)
       cursorY.set((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1)
     }
     window.addEventListener('mousemove', onMove, { passive: true })
     return () => window.removeEventListener('mousemove', onMove)
-  }, [cursorX, cursorY])
+  }, [cursorX, cursorY, hasFinePointer, prefersReducedMotion])
 
-  // Hero split glide & card parallax scatter
-  const line1X = useTransform(smoothScrollY, [0, 520], [0, -64])
-  const line2X = useTransform(smoothScrollY, [0, 520], [0, 64])
-  const card1X = useTransform(smoothScrollY, [0, 520], [0, -40])
-  const card1Y = useTransform(smoothScrollY, [0, 520], [0, -24])
-  const card2Y = useTransform(smoothScrollY, [0, 520], [0, 28])
-  const card3X = useTransform(smoothScrollY, [0, 520], [0, 40])
-  const card3Y = useTransform(smoothScrollY, [0, 520], [0, 20])
+  // Hero split glide & card parallax scatter (disabled on mobile to avoid horizontal clip/shift)
+  const line1X = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : -64])
+  const line2X = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : 64])
+  const card1X = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : -40])
+  const card1Y = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : -24])
+  const card2Y = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : 28])
+  const card3X = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : 40])
+  const card3Y = useTransform(smoothScrollY, [0, 520], [0, disableComplexMotion ? 0 : 20])
 
   // Section scroll-scrubbed targets
   const statementRef = useRef(null)
@@ -425,6 +478,7 @@ export default function LandingPage({ onNavigateTab }) {
   const magY = useSpring(rawMagY, { stiffness: 260, damping: 18 })
 
   const handleMagneticMove = (e) => {
+    if (!hasFinePointer || prefersReducedMotion) return
     const el = magBtnRef.current
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -448,7 +502,7 @@ export default function LandingPage({ onNavigateTab }) {
   return (
     <div className="bg-[#F6F4EF] text-[#141413]">
       {/* B. HERO SECTION */}
-      <section className="relative mx-auto max-w-[1320px] px-4 pt-12 pb-20 sm:px-6 sm:pt-16 sm:pb-28">
+      <section className="relative mx-auto max-w-[1320px] px-4 pt-9 pb-14 sm:px-6 sm:pt-16 sm:pb-24 lg:pb-28">
         <div className="relative mx-auto max-w-4xl text-center">
           {/* Eyebrow */}
           <motion.div
@@ -462,7 +516,7 @@ export default function LandingPage({ onNavigateTab }) {
           </motion.div>
 
           {/* Big Serif Headline: Masked upward reveal on load + split left/right scroll glide */}
-          <h1 className="mt-6 font-serif-display text-5xl leading-[0.98] tracking-tight text-[#141413] sm:text-7xl lg:text-[5.25rem]">
+          <h1 className="mt-5 font-serif-display text-[2.6rem] leading-[1.02] tracking-tight text-[#141413] sm:mt-6 sm:text-6xl md:text-7xl lg:text-[5.25rem] lg:leading-[0.98]">
             <span className="block overflow-hidden pb-1">
               <motion.span
                 initial={{ y: '105%', opacity: 0 }}
@@ -492,7 +546,7 @@ export default function LandingPage({ onNavigateTab }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#5C5953] sm:text-lg"
+            className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#5C5953] sm:mt-6 sm:text-lg"
           >
             Stop guessing what to charge. See what nearby stays earn and price your place with confidence.
           </motion.p>
@@ -502,12 +556,12 @@ export default function LandingPage({ onNavigateTab }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+            className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3.5"
           >
             <button
               type="button"
               onClick={() => onNavigateTab('studio')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#D96B27] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#D96B27]/20 transition hover:bg-[#c55d1f] cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D96B27] px-7 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#D96B27]/20 transition hover:bg-[#c55d1f] cursor-pointer sm:w-auto"
             >
               <span>Open Pricing Studio</span>
               <ArrowRight className="h-4 w-4" />
@@ -515,7 +569,7 @@ export default function LandingPage({ onNavigateTab }) {
             <button
               type="button"
               onClick={scrollToHowItWorks}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E0DAD0] bg-white px-7 py-3.5 text-sm font-semibold text-[#141413] shadow-xs transition hover:border-[#141413] cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#E0DAD0] bg-white px-7 py-3.5 text-sm font-semibold text-[#141413] shadow-xs transition hover:border-[#141413] cursor-pointer sm:w-auto"
             >
               <span>See How It Works</span>
             </button>
@@ -525,7 +579,7 @@ export default function LandingPage({ onNavigateTab }) {
         {/* 3 Clean Floating Cards (Parallax Scatter + 3D Cursor Tilt + Velocity Skew) */}
         <motion.div
           style={{ skewY: velocitySkew }}
-          className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-14"
+          className="mt-10 grid grid-cols-1 gap-3.5 sm:mt-12 sm:gap-4 md:grid-cols-3 lg:mt-14"
         >
           {/* Card 1: Nearby Demand */}
           <motion.div
@@ -545,7 +599,7 @@ export default function LandingPage({ onNavigateTab }) {
               <span>Nearby Demand</span>
               <span className="h-2 w-2 rounded-full bg-[#D96B27]" />
             </div>
-            <div className="mt-2.5 font-serif-display text-3xl text-[#141413]">
+            <div className="mt-2.5 font-serif-display text-2xl text-[#141413] lg:text-3xl">
               High this weekend
             </div>
             <div className="mt-2 font-mono-label text-[11px] text-[#6B675E]">
@@ -611,14 +665,14 @@ export default function LandingPage({ onNavigateTab }) {
       {/* C. SECTION 2: FLOWING INK STATEMENT */}
       <section
         ref={statementRef}
-        className="mx-auto max-w-[1320px] border-t border-[#E8E3D9] px-4 py-20 sm:px-6 sm:py-28"
+        className="mx-auto max-w-[1320px] border-t border-[#E8E3D9] px-4 py-14 sm:px-6 sm:py-24 lg:py-28"
       >
         <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D96B27]">
           01 / WHY ESTIANCE
         </div>
 
         <p
-          className="mt-5 max-w-5xl font-serif-display text-4xl leading-[1.22] tracking-tight sm:text-5xl lg:text-[3.65rem]"
+          className="mt-4 max-w-5xl font-serif-display text-[1.8rem] leading-[1.34] tracking-tight sm:mt-5 sm:text-5xl sm:leading-[1.22] lg:text-[3.65rem]"
           data-testid="flowing-statement"
         >
           {STATEMENT_SEGMENTS.map((seg, idx) => (
@@ -628,12 +682,14 @@ export default function LandingPage({ onNavigateTab }) {
               idx={idx}
               total={STATEMENT_SEGMENTS.length}
               progress={statementProgress}
+              isMobile={isMobile}
+              prefersReducedMotion={prefersReducedMotion}
             />
           ))}
         </p>
 
         {/* 3 Super-Short Captions Underneath */}
-        <div className="mt-14 grid grid-cols-1 gap-6 border-t border-[#E8E3D9] pt-8 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 border-t border-[#E8E3D9] pt-7 sm:mt-14 sm:gap-6 sm:pt-8 md:grid-cols-3">
           <div>
             <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B27]">
               01 / YOUR HOME
@@ -664,14 +720,14 @@ export default function LandingPage({ onNavigateTab }) {
       {/* D. SECTION 3: INTERACTIVE BAR GRAPH */}
       <section
         ref={graphRef}
-        className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16"
+        className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 sm:py-16"
       >
         <div className="flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
           <div>
             <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D96B27]">
               02 / INTERACTIVE PREVIEW
             </div>
-            <h2 className="mt-1.5 font-serif-display text-4xl leading-tight text-[#141413] sm:text-5xl">
+            <h2 className="mt-1.5 font-serif-display text-3xl leading-tight text-[#141413] sm:text-4xl lg:text-5xl">
               Change one thing. Watch the price shift.
             </h2>
           </div>
@@ -691,10 +747,10 @@ export default function LandingPage({ onNavigateTab }) {
         </div>
 
         {/* Interactive Graph Card */}
-        <div className="rounded-[26px] border border-[#E8E3D9] bg-white p-6 shadow-[0_6px_24px_rgba(20,20,19,0.04)] sm:p-8">
+        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_6px_24px_rgba(20,20,19,0.04)] sm:rounded-[26px] sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* 5 Simple Toggle Pills */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {GRAPH_TOGGLES.map((item) => {
                 const active = activeToggle === item.id
                 return (
@@ -702,7 +758,7 @@ export default function LandingPage({ onNavigateTab }) {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveToggle(item.id)}
-                    className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`rounded-full px-3.5 py-2 text-xs font-semibold transition cursor-pointer sm:px-4 ${
                       active
                         ? 'bg-[#D96B27] text-white shadow-sm'
                         : 'border border-[#E8E3D9] bg-[#F6F4EF] text-[#141413] hover:border-[#141413]'
@@ -714,14 +770,14 @@ export default function LandingPage({ onNavigateTab }) {
               })}
             </div>
 
-            <div className="rounded-full border border-[#E8E3D9] bg-[#FAF8F4] px-4 py-1.5 font-mono-label text-xs font-semibold text-[#141413]">
+            <div className="w-full rounded-full border border-[#E8E3D9] bg-[#FAF8F4] px-4 py-1.5 text-center font-mono-label text-xs font-semibold text-[#141413] sm:w-auto sm:text-left">
               With {activeConfig.label}:{' '}
               <span className="text-[#D96B27]">${activeConfig.price} / night</span>
             </div>
           </div>
 
           {/* 36-Bar Wave Chart with Gliding Orange Pin */}
-          <div className="relative mt-12 pt-10">
+          <div className="relative mt-8 pt-9 sm:mt-12 sm:pt-10">
             <motion.div
               className="pointer-events-none absolute top-0 z-10 -translate-x-1/2"
               animate={{ left: pinPercent }}
@@ -737,7 +793,7 @@ export default function LandingPage({ onNavigateTab }) {
             </motion.div>
 
             {/* Bars Container */}
-            <div className="flex h-48 items-end gap-1 sm:gap-1.5" data-testid="scroll-bar-graph">
+            <div className="flex h-36 items-end gap-[3px] sm:h-48 sm:gap-1.5" data-testid="scroll-bar-graph">
               {bars.map((bar) => (
                 <ScrollBarItem
                   key={bar.index}
@@ -761,24 +817,24 @@ export default function LandingPage({ onNavigateTab }) {
       {/* E. SECTION 4: INTERACTIVE 4-TAB PORTAL DECK */}
       <section
         ref={portalsRef}
-        className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 sm:py-24"
+        className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 sm:py-20 lg:py-24"
       >
-        <div className="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-3 pb-7 sm:flex-row sm:items-end sm:gap-4 sm:pb-8">
           <div>
             <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D96B27]">
               03 / EXPLORE THE PLATFORM
             </div>
-            <h2 className="mt-1.5 font-serif-display text-4xl leading-tight text-[#141413] sm:text-5xl">
+            <h2 className="mt-1.5 font-serif-display text-3xl leading-tight text-[#141413] sm:text-4xl lg:text-5xl">
               Explore every tool inside Estiance.
             </h2>
           </div>
           <span className="font-mono-label text-xs text-[#6B675E]">
-            Click any card to open that view directly
+            Tap any card to open that view directly
           </span>
         </div>
 
         {/* 4-Card Deck that fans out from stacked 3D deck on scroll */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
           {PORTAL_CARDS.map((card, idx) => (
             <PortalDeckCard
               key={card.id}
@@ -786,26 +842,31 @@ export default function LandingPage({ onNavigateTab }) {
               idx={idx}
               portalsProgress={portalsProgress}
               onNavigateTab={onNavigateTab}
+              isCompactDeck={isCompactDeck}
+              prefersReducedMotion={prefersReducedMotion}
             />
           ))}
         </div>
       </section>
 
       {/* F. SECTION 5: EXPANDING DARK CTA BOX & CURTAIN-REVEAL FOOTER */}
-      <section ref={ctaRef} className="relative z-10 mx-auto max-w-[1320px] px-4 pt-6 pb-8 sm:px-6">
+      <section ref={ctaRef} className="relative z-10 mx-auto max-w-[1320px] px-4 pt-4 pb-8 sm:px-6 sm:pt-6">
         <motion.div
-          style={{ scale: ctaScale, borderRadius: ctaRadius }}
-          className="mx-auto bg-[#141413] px-6 py-16 text-center text-[#F6F4EF] shadow-[0_20px_60px_rgba(20,20,19,0.22)] will-change-transform sm:px-12 sm:py-20"
+          style={{
+            scale: prefersReducedMotion ? 1 : ctaScale,
+            borderRadius: ctaRadius,
+          }}
+          className="mx-auto bg-[#141413] px-5 py-12 text-center text-[#F6F4EF] shadow-[0_20px_60px_rgba(20,20,19,0.22)] will-change-transform sm:px-12 sm:py-20"
         >
           <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D96B27]">
             GET STARTED
           </div>
-          <h2 className="mx-auto mt-3 max-w-2xl font-serif-display text-4xl leading-[1.06] text-white sm:text-6xl">
+          <h2 className="mx-auto mt-3 max-w-2xl font-serif-display text-3xl leading-[1.08] text-white sm:text-5xl lg:text-6xl">
             Ready to see what your place is worth?
           </h2>
 
           {/* Magnetic Cursor Pull CTA Button */}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-7 flex justify-center sm:mt-8">
             <motion.button
               ref={magBtnRef}
               type="button"
@@ -813,7 +874,7 @@ export default function LandingPage({ onNavigateTab }) {
               onMouseMove={handleMagneticMove}
               onMouseLeave={handleMagneticLeave}
               style={{ x: magX, y: magY }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#D96B27] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-[#D96B27]/30 transition-colors hover:bg-[#c55d1f] cursor-pointer will-change-transform"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#D96B27] px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-[#D96B27]/30 transition-colors hover:bg-[#c55d1f] cursor-pointer will-change-transform sm:w-auto"
             >
               <span>Open Pricing Studio →</span>
             </motion.button>

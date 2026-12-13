@@ -7,8 +7,8 @@ export default function ProofFooter({ meta, onExportCsv, exportLabel = 'Export P
   const listings = meta?.catalog_count != null ? meta.catalog_count.toLocaleString() : '—'
 
   return (
-    <footer className="mx-auto mt-8 max-w-[1320px] px-4 pb-8 sm:px-6">
-      <div className="flex flex-col justify-between gap-5 rounded-[20px] bg-[#141413] px-6 py-5 text-[#F5F2EC] lg:flex-row lg:items-center">
+    <footer className="mx-auto mt-8 max-w-[1320px] px-3 pb-8 sm:px-6">
+      <div className="flex flex-col justify-between gap-5 rounded-[20px] bg-[#141413] px-4 py-5 text-[#F5F2EC] sm:px-6 lg:flex-row lg:items-center">
         <div>
           <div className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[#A8A39B]">
             THE PROOF
@@ -18,8 +18,8 @@ export default function ProofFooter({ meta, onExportCsv, exportLabel = 'Export P
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 sm:gap-4">
-          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-4">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 sm:px-4">
             <div className="font-mono-label text-base font-semibold text-white sm:text-lg">
               {coverage}
             </div>
@@ -28,7 +28,7 @@ export default function ProofFooter({ meta, onExportCsv, exportLabel = 'Export P
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 sm:px-4">
             <div className="font-mono-label text-base font-semibold text-white sm:text-lg">
               {r2}
             </div>
@@ -37,7 +37,7 @@ export default function ProofFooter({ meta, onExportCsv, exportLabel = 'Export P
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 sm:px-4">
             <div className="font-mono-label text-base font-semibold text-white sm:text-lg">
               {listings}
             </div>
@@ -51,9 +51,9 @@ export default function ProofFooter({ meta, onExportCsv, exportLabel = 'Export P
           type="button"
           onClick={onExportCsv}
           disabled={!canExport}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D96B38] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#c55d2d] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D96B38] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#c55d2d] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer lg:w-auto"
         >
-          <Download className="h-4 w-4" />
+          <Download className="h-4 w-4 shrink-0" />
           <span>{exportLabel}</span>
         </button>
       </div>

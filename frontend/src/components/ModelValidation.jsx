@@ -11,6 +11,7 @@ import {
   YAxis,
 } from 'recharts'
 import { Check, Copy, ShieldCheck } from 'lucide-react'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 
 function ValidationTooltip({ active, payload, label, suffix = '' }) {
   if (!active || !payload || !payload.length) return null
@@ -26,6 +27,7 @@ function ValidationTooltip({ active, payload, label, suffix = '' }) {
 }
 
 export default function ModelValidation({ onValidationDataChange }) {
+  const isMobile = useMediaQuery('(max-width: 639px)')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -107,15 +109,15 @@ export default function ModelValidation({ onValidationDataChange }) {
   const leaderboard = data?.cv_leaderboard || []
 
   return (
-    <main className="mx-auto max-w-[1320px] px-4 pt-6 sm:px-6">
+    <main className="mx-auto max-w-[1320px] px-3 pt-5 sm:px-6 sm:pt-6">
       {/* Editorial Hero Header */}
-      <div className="flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 pb-5 lg:flex-row lg:items-end lg:pb-6">
         <div>
-          <div className="flex items-center gap-2 font-mono-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D96B38]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#D96B38]" />
+          <div className="flex items-center gap-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B38] sm:text-[11px]">
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#D96B38]" />
             <span>HOST-ISOLATED {data?.model_name?.toUpperCase() || 'CATBOOST'} REGRESSION · AUDITABLE METRICS</span>
           </div>
-          <h1 className="mt-1.5 font-serif-display text-4xl leading-[1.03] tracking-tight text-[#141413] sm:text-5xl">
+          <h1 className="mt-1.5 font-serif-display text-3xl leading-[1.04] tracking-tight text-[#141413] sm:text-4xl lg:text-5xl">
             {data?.feature_count ?? 29} signals.{' '}
             <span className="italic text-[#5C5953]">Zero host leakage.</span>
           </h1>
@@ -125,7 +127,7 @@ export default function ModelValidation({ onValidationDataChange }) {
         </div>
 
         {/* Ground Truth Corpus Card */}
-        <div className="w-full max-w-sm rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm">
+        <div className="w-full rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm lg:max-w-sm">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
               Ground Truth Corpus
@@ -139,7 +141,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               ? `${funnel.unique_hosts.toLocaleString()} hosts · ${funnel.cleaned_rows.toLocaleString()} listings`
               : 'Loading corpus...'}
           </div>
-          <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
             <span>Train/Holdout Isolation</span>
             <span className="text-[#D96B38]">
               {funnel ? `${funnel.host_overlap_pct.toFixed(2)}% LEAK` : '0.00% LEAK'}
@@ -155,8 +157,8 @@ export default function ModelValidation({ onValidationDataChange }) {
       )}
 
       {/* Top 4 Validation KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               01 / GROUPKFOLD CV RMSE
@@ -165,7 +167,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               {data?.cv_folds ?? 5} FOLDS
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             ${data ? data.cv_log_rmse.toFixed(2) : '—'}
           </div>
           <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
@@ -173,7 +175,7 @@ export default function ModelValidation({ onValidationDataChange }) {
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               02 / HOLDOUT R²
@@ -182,7 +184,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               HOLDOUT
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {data ? data.holdout_r2.toFixed(4) : '—'}
           </div>
           <div className="mt-2 font-mono-label text-[11px] text-[#D96B38]">
@@ -190,7 +192,7 @@ export default function ModelValidation({ onValidationDataChange }) {
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               03 / MEDIAN ABS % ERROR
@@ -199,7 +201,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               ROBUST
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {data ? `${data.holdout_mdape_pct.toFixed(2)}%` : '—'}
           </div>
           <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
@@ -208,7 +210,7 @@ export default function ModelValidation({ onValidationDataChange }) {
         </div>
 
         {/* Dark Calibrated Coverage Card */}
-        <div className="rounded-[20px] bg-[#141413] p-5 text-[#F5F2EC] shadow-md">
+        <div className="rounded-[20px] bg-[#141413] p-4 text-[#F5F2EC] shadow-md sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#A8A39B]">
               04 / CALIBRATED COVERAGE
@@ -217,7 +219,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               EMPIRICAL
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-white">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
             {data ? `${data.calibrated_coverage_pct.toFixed(1)}%` : '—'}
           </div>
           <div className="mt-2 font-mono-label text-[11px] text-[#D96B38]">
@@ -229,15 +231,15 @@ export default function ModelValidation({ onValidationDataChange }) {
       </section>
 
       {/* Row 1 Charts: Global Feature Importance + Holdout Residual Histogram */}
-      <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-12">
         {/* 05 / Global Feature Importance */}
-        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-6">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 05 / GLOBAL ATTRIBUTION
               </div>
-              <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+              <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
                 Top 10 Feature Importance (%)
               </h2>
             </div>
@@ -246,7 +248,7 @@ export default function ModelValidation({ onValidationDataChange }) {
             </span>
           </div>
 
-          <div className="mt-4 h-[300px] w-full">
+          <div className="mt-4 h-[260px] w-full sm:h-[300px]">
             {loading ? (
               <div className="estiance-shimmer h-full w-full rounded-2xl" />
             ) : (
@@ -254,21 +256,24 @@ export default function ModelValidation({ onValidationDataChange }) {
                 <BarChart
                   data={featureData}
                   layout="vertical"
-                  margin={{ top: 6, right: 20, left: 24, bottom: 4 }}
+                  margin={{ top: 6, right: isMobile ? 12 : 20, left: isMobile ? 4 : 24, bottom: 4 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#EFECE5" horizontal={false} />
                   <XAxis
                     type="number"
                     tickFormatter={(v) => `${v}%`}
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={{ stroke: '#E8E3D9' }}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="feature"
-                    width={140}
-                    tick={{ fontSize: 10, fill: '#141413', fontFamily: 'JetBrains Mono' }}
+                    width={isMobile ? 96 : 140}
+                    tickFormatter={(v) =>
+                      isMobile && String(v).length > 14 ? `${String(v).slice(0, 13)}…` : v
+                    }
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#141413', fontFamily: 'JetBrains Mono' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -281,13 +286,13 @@ export default function ModelValidation({ onValidationDataChange }) {
         </div>
 
         {/* 06 / Holdout Residual Distribution (Log Space) */}
-        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-6">
-          <div className="flex items-center justify-between">
+        <div className="min-w-0 rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-6">
+          <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 06 / CALIBRATION RESIDUALS
               </div>
-              <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+              <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
                 Holdout Residual Distribution (Log Space)
               </h2>
             </div>
@@ -296,22 +301,25 @@ export default function ModelValidation({ onValidationDataChange }) {
             </span>
           </div>
 
-          <div className="mt-4 h-[300px] w-full">
+          <div className="mt-4 h-[250px] w-full sm:h-[300px]">
             {loading ? (
               <div className="estiance-shimmer h-full w-full rounded-2xl" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={residualData} margin={{ top: 18, right: 12, left: -12, bottom: 4 }}>
+                <BarChart
+                  data={residualData}
+                  margin={{ top: 18, right: isMobile ? 6 : 12, left: isMobile ? -18 : -12, bottom: 4 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke="#EFECE5" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={{ stroke: '#E8E3D9' }}
                     tickLine={false}
-                    interval={2}
+                    interval={isMobile ? 3 : 2}
                   />
                   <YAxis
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -340,15 +348,15 @@ export default function ModelValidation({ onValidationDataChange }) {
       </section>
 
       {/* Row 2: 8-Model CV Leaderboard Table + Joblib Inference Snippet */}
-      <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-12">
         {/* 07 / 8-Model Host-Grouped CV Leaderboard */}
-        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-7">
+        <div className="min-w-0 rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 07 / BENCHMARK AUDIT
               </div>
-              <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+              <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
                 8-Model Host-Grouped CV Leaderboard
               </h2>
             </div>
@@ -358,14 +366,14 @@ export default function ModelValidation({ onValidationDataChange }) {
           </div>
 
           <div className="mt-4 overflow-x-auto rounded-2xl border border-[#EFECE5]">
-            <table className="w-full border-collapse text-left">
+            <table className="w-full min-w-[520px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#E8E3D9] bg-[#FAF8F4] font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
-                  <th className="px-3.5 py-2.5">Rank</th>
-                  <th className="px-3.5 py-2.5">Model</th>
-                  <th className="px-3.5 py-2.5 text-right">CV MAE ($)</th>
-                  <th className="px-3.5 py-2.5 text-right">CV RMSE ($)</th>
-                  <th className="px-3.5 py-2.5 text-right">CV R²</th>
+                  <th className="px-3 py-2.5 sm:px-3.5">Rank</th>
+                  <th className="px-3 py-2.5 sm:px-3.5">Model</th>
+                  <th className="px-3 py-2.5 text-right sm:px-3.5">CV MAE ($)</th>
+                  <th className="px-3 py-2.5 text-right sm:px-3.5">CV RMSE ($)</th>
+                  <th className="px-3 py-2.5 text-right sm:px-3.5">CV R²</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFECE5] text-xs">
@@ -376,10 +384,10 @@ export default function ModelValidation({ onValidationDataChange }) {
                       key={row.Model}
                       className={isBest ? 'bg-[#FDF6F2]' : 'bg-white hover:bg-[#FAF8F4]/70'}
                     >
-                      <td className="px-3.5 py-2.5 font-mono-label text-[11px] font-semibold text-[#7A756C]">
+                      <td className="whitespace-nowrap px-3 py-2.5 font-mono-label text-[11px] font-semibold text-[#7A756C] sm:px-3.5">
                         #{idx + 1}
                       </td>
-                      <td className="px-3.5 py-2.5 font-semibold text-[#141413]">
+                      <td className="whitespace-nowrap px-3 py-2.5 font-semibold text-[#141413] sm:px-3.5">
                         <div className="flex items-center gap-2">
                           <span>{row.Model}</span>
                           {isBest && (
@@ -389,19 +397,19 @@ export default function ModelValidation({ onValidationDataChange }) {
                           )}
                         </div>
                       </td>
-                      <td className="px-3.5 py-2.5 text-right font-mono-label text-[#141413]">
+                      <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono-label text-[#141413] sm:px-3.5">
                         ${row['CV MAE Mean ($)']?.toFixed(2)}{' '}
                         <span className="text-[10px] text-[#7A756C]">
                           ±{row['CV MAE Std ($)']?.toFixed(1)}
                         </span>
                       </td>
-                      <td className="px-3.5 py-2.5 text-right font-mono-label font-semibold text-[#141413]">
+                      <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono-label font-semibold text-[#141413] sm:px-3.5">
                         ${row['CV RMSE Mean ($)']?.toFixed(2)}{' '}
                         <span className="text-[10px] font-normal text-[#7A756C]">
                           ±{row['CV RMSE Std ($)']?.toFixed(1)}
                         </span>
                       </td>
-                      <td className="px-3.5 py-2.5 text-right font-mono-label font-semibold text-[#D96B38]">
+                      <td className="whitespace-nowrap px-3 py-2.5 text-right font-mono-label font-semibold text-[#D96B38] sm:px-3.5">
                         {row['CV R2 Mean']?.toFixed(4)}
                       </td>
                     </tr>
@@ -413,14 +421,14 @@ export default function ModelValidation({ onValidationDataChange }) {
         </div>
 
         {/* 08 / Production Joblib Inference Snippet */}
-        <div className="flex flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-5">
-          <div>
-            <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-5">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                   08 / RUNTIME INTEGRATION
                 </div>
-                <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+                <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
                   Joblib Inference Snippet
                 </h2>
               </div>
@@ -428,7 +436,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               <button
                 type="button"
                 onClick={handleCopySnippet}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E0DAD0] bg-[#FAF8F4] px-3 py-1.5 font-mono-label text-[11px] font-semibold text-[#141413] transition hover:border-[#141413] cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E0DAD0] bg-[#FAF8F4] px-3 py-1.5 font-mono-label text-[11px] font-semibold text-[#141413] transition hover:border-[#141413] cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -444,7 +452,7 @@ export default function ModelValidation({ onValidationDataChange }) {
               </button>
             </div>
 
-            <pre className="mt-4 overflow-x-auto rounded-2xl bg-[#141413] p-4 font-mono-label text-[11px] leading-relaxed text-[#F5F2EC]">
+            <pre className="mt-4 max-w-full overflow-x-auto rounded-2xl bg-[#141413] p-3.5 font-mono-label text-[10px] leading-relaxed text-[#F5F2EC] sm:p-4 sm:text-[11px]">
               <code>{data?.inference_snippet || '# Loading snippet...'}</code>
             </pre>
           </div>

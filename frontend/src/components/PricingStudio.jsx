@@ -11,28 +11,28 @@ function Stepper({ label, value, min, max, step = 1, onChange, format }) {
   const inc = () => onChange(Math.min(max, Number((value + step).toFixed(2))))
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E8E3D9] bg-[#FAF8F4] px-3 py-2">
+    <div className="flex flex-col justify-between gap-1.5 rounded-xl border border-[#E8E3D9] bg-[#FAF8F4] px-3 py-2.5">
       <span className="font-mono-label text-[10px] font-medium uppercase tracking-wider text-[#7A756C]">
         {label}
       </span>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={dec}
           disabled={value <= min}
-          className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] transition hover:border-[#141413] disabled:opacity-35 cursor-pointer"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] transition hover:border-[#141413] disabled:opacity-35 cursor-pointer"
           aria-label={`Decrease ${label}`}
         >
           <Minus className="h-3 w-3" />
         </button>
-        <span className="min-w-[2.1rem] text-center font-mono-label text-xs font-semibold text-[#141413]">
+        <span className="min-w-[2rem] text-center font-mono-label text-xs font-semibold text-[#141413]">
           {format ? format(value) : value}
         </span>
         <button
           type="button"
           onClick={inc}
           disabled={value >= max}
-          className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] transition hover:border-[#141413] disabled:opacity-35 cursor-pointer"
+          className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] transition hover:border-[#141413] disabled:opacity-35 cursor-pointer"
           aria-label={`Increase ${label}`}
         >
           <Plus className="h-3 w-3" />
@@ -197,43 +197,43 @@ export default function PricingStudio({
     : 50
 
   return (
-    <main className="mx-auto max-w-[1320px] px-4 pt-6 sm:px-6">
+    <main className="mx-auto max-w-[1320px] px-3 pt-5 sm:px-6 sm:pt-6">
       {/* Editorial Hero Header */}
-      <div className="flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 pb-5 lg:flex-row lg:items-end lg:pb-6">
         <div>
-          <div className="flex items-center gap-2 font-mono-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D96B38]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#D96B38]" />
+          <div className="flex items-center gap-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B38] sm:text-[11px]">
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#D96B38]" />
             <span>
               LIVE {meta?.best_model?.toUpperCase() || 'CATBOOST'} INFERENCE · {meta?.feature_count ?? 29}-FEATURE WHAT-IF SIMULATOR
             </span>
           </div>
-          <h1 className="mt-1.5 font-serif-display text-4xl leading-[1.03] tracking-tight text-[#141413] sm:text-5xl">
+          <h1 className="mt-1.5 font-serif-display text-3xl leading-[1.04] tracking-tight text-[#141413] sm:text-4xl lg:text-5xl">
             Data-driven nightly pricing.{' '}
             <span className="italic text-[#5C5953]">Grounded in local comps.</span>
           </h1>
         </div>
 
         {/* Subject Location Card */}
-        <div className="w-full max-w-sm rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm">
+        <div className="w-full rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm lg:max-w-sm">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F2EC] text-[#141413]">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F2EC] text-[#141413]">
                 <MapPin className="h-4 w-4 text-[#D96B38]" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
                   {form.borough} Cluster
                 </div>
-                <div className="text-sm font-semibold text-[#141413]">{form.neighbourhood}</div>
+                <div className="truncate text-sm font-semibold text-[#141413]">{form.neighbourhood}</div>
               </div>
             </div>
-            <span className="font-mono-label text-[10px] text-[#7A756C]">
+            <span className="shrink-0 font-mono-label text-[10px] text-[#7A756C]">
               {prediction?.subject
                 ? `${prediction.subject.dist_midtown_km} km to Midtown`
                 : 'Midtown dist'}
             </span>
           </div>
-          <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
             <span>{form.room_type}</span>
             <span>{form.accommodates} Guests</span>
             <span>Min {form.min_nights}d</span>
@@ -248,13 +248,13 @@ export default function PricingStudio({
       )}
 
       {/* Card 01: Control Surface */}
-      <section className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-7">
+      <section className="rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:p-7">
         <div className="flex flex-col justify-between gap-4 border-b border-[#EFECE5] pb-5 lg:flex-row lg:items-center">
           <div>
             <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
               01 / SHAPE THE OUTCOME & WHAT-IF SIMULATOR
             </div>
-            <h2 className="mt-1 font-serif-display text-3xl leading-tight text-[#141413]">
+            <h2 className="mt-1 font-serif-display text-2xl leading-tight text-[#141413] sm:text-3xl">
               Move one thing. Watch everything respond.
             </h2>
           </div>
@@ -294,9 +294,9 @@ export default function PricingStudio({
         </div>
 
         {/* Borough / Neighbourhood & Room / Property Selectors */}
-        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] p-4">
-            <div className="flex items-center justify-between">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+          <div className="rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] p-3.5 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#7A756C]">
                 Borough & Neighbourhood Calibration
               </span>
@@ -347,8 +347,8 @@ export default function PricingStudio({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] p-4">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] p-3.5 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#7A756C]">
                 Structural Layout & Room Type
               </span>
@@ -411,7 +411,7 @@ export default function PricingStudio({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-5">
             {(amenityDeltas.length > 0
               ? amenityDeltas
               : (meta?.amenity_definitions || []).map((a) => ({
@@ -429,26 +429,26 @@ export default function PricingStudio({
                   key={item.key}
                   type="button"
                   onClick={() => onToggleAmenity(item.key)}
-                  className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left transition cursor-pointer ${
+                  className={`flex flex-col justify-between rounded-2xl border p-3 text-left transition cursor-pointer sm:p-3.5 ${
                     active
                       ? 'border-[#D96B38] bg-[#FDF6F2] shadow-sm'
                       : 'border-[#E8E3D9] bg-white hover:border-[#C9C2B6]'
                   }`}
                 >
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex w-full items-center justify-between gap-1.5">
                     <span className="font-mono-label text-[10px] text-[#7A756C]">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <span className="rounded-md bg-[#F5F2EC] px-1.5 py-0.5 font-mono-label text-[9px] uppercase tracking-wider text-[#6B675E]">
+                    <span className="max-w-[75%] truncate rounded-md bg-[#F5F2EC] px-1.5 py-0.5 font-mono-label text-[9px] uppercase tracking-wider text-[#6B675E]">
                       {item.category}
                     </span>
                   </div>
 
-                  <div className="my-2 text-sm font-semibold text-[#141413]">{item.label}</div>
+                  <div className="my-2 text-xs font-semibold leading-snug text-[#141413] sm:text-sm">{item.label}</div>
 
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex w-full items-center justify-between gap-1">
                     <span
-                      className={`font-mono-label text-xs font-semibold ${
+                      className={`font-mono-label text-[11px] font-semibold sm:text-xs ${
                         item.delta_usd == null
                           ? 'text-[#7A756C]'
                           : deltaPositive
@@ -459,7 +459,7 @@ export default function PricingStudio({
                       {item.delta_usd != null ? `${formatSignedUsd(item.delta_usd)} / nt` : '—'}
                     </span>
                     <span
-                      className={`flex h-5 w-5 items-center justify-center rounded-full ${
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                         active
                           ? 'bg-[#D96B38] text-white'
                           : 'border border-[#D5CFC3] bg-white text-[#7A756C]'
@@ -475,11 +475,11 @@ export default function PricingStudio({
         </div>
 
         {/* Bottom Controls + Explicit Predict CTA Row */}
-        <div className="mt-7 border-t border-[#EFECE5] pt-6">
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
+        <div className="mt-6 border-t border-[#EFECE5] pt-5 sm:mt-7 sm:pt-6">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center lg:gap-5">
             {/* Total Amenity Count */}
             <div className="rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] px-4 py-3.5 lg:col-span-6">
-              <div className="mb-2.5 flex items-center justify-between">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#7A756C]">
                   TOTAL AMENITY COUNT (CATALOG SIGNAL)
                 </span>
@@ -499,7 +499,7 @@ export default function PricingStudio({
             </div>
 
             {/* Minimum Stay Policy */}
-            <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] px-4 py-3.5 lg:col-span-6">
+            <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#EFECE5] bg-[#FAF8F4] px-4 py-3.5 sm:flex-row sm:items-center lg:col-span-6">
               <div>
                 <div className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#7A756C]">
                   Minimum Stay Policy
@@ -545,10 +545,10 @@ export default function PricingStudio({
           </div>
 
           {/* Explicit Predict Action Bar */}
-          <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+          <div className="mt-5 flex flex-col items-stretch justify-end gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {isDirty && !loading && (
               <span
-                className="inline-flex items-center gap-2 rounded-full border border-[#E9A686] bg-[#FDF3EE] px-3.5 py-1.5 font-mono-label text-[11px] font-medium text-[#B85223]"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#E9A686] bg-[#FDF3EE] px-3.5 py-1.5 font-mono-label text-[11px] font-medium text-[#B85223]"
                 data-testid="dirty-indicator"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D96B38]" />
@@ -559,7 +559,7 @@ export default function PricingStudio({
               type="button"
               onClick={onPredict}
               disabled={loading}
-              className="inline-flex items-center gap-2.5 rounded-xl bg-[#D96B38] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#c55d2d] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#D96B38] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#c55d2d] disabled:cursor-not-allowed disabled:opacity-65 cursor-pointer sm:w-auto"
             >
               <Sparkles className="h-4 w-4" />
               <span>{loading ? 'Predicting...' : 'Predict Nightly Rate'}</span>
@@ -569,10 +569,10 @@ export default function PricingStudio({
       </section>
 
       {/* Bottom 2-Column Results Grid */}
-      <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-12">
         {/* Card 02: Recommended Nightly Rate Radial Card */}
-        <div className="flex flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-4">
-          <div className="flex items-center justify-between">
+        <div className="flex min-w-0 flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
               02 / TONIGHT&apos;S RATE ORBIT
             </span>
@@ -661,13 +661,13 @@ export default function PricingStudio({
         </div>
 
         {/* Card 03: Counterfactual Breakdown + Editorial Ranked Top 5 Comps Table */}
-        <div className="flex flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-8">
+        <div className="flex min-w-0 flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 03 / NEIGHBOR GRAVITY & COUNTERFACTUAL BREAKDOWN
               </div>
-              <h2 className="mt-1 font-serif-display text-3xl leading-tight text-[#141413]">
+              <h2 className="mt-1 font-serif-display text-2xl leading-tight text-[#141413] sm:text-3xl">
                 {compsMeta ? `${compsMeta.unique_pool_count} unique hosts.` : 'Local comps.'} Zero duplicates.
               </h2>
             </div>
@@ -705,18 +705,18 @@ export default function PricingStudio({
                 {[0, 1, 2, 3, 4].map((idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between gap-4 border-b border-[#EFECE5] px-4 py-3.5 last:border-b-0"
+                    className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFECE5] px-4 py-3.5 last:border-b-0"
                   >
                     <div className="flex items-center gap-3">
                       <div className="estiance-shimmer h-6 w-7 rounded-md" />
                       <div>
-                        <div className="estiance-shimmer h-3.5 w-52 rounded" />
-                        <div className="estiance-shimmer mt-1.5 h-2.5 w-36 rounded" />
+                        <div className="estiance-shimmer h-3.5 w-32 rounded sm:w-52" />
+                        <div className="estiance-shimmer mt-1.5 h-2.5 w-24 rounded sm:w-36" />
                       </div>
                     </div>
-                    <div className="flex items-center gap-4">
-                      <div className="estiance-shimmer h-5 w-20 rounded-full" />
-                      <div className="estiance-shimmer h-5 w-16 rounded" />
+                    <div className="flex items-center gap-3">
+                      <div className="estiance-shimmer h-5 w-16 rounded-full sm:w-20" />
+                      <div className="estiance-shimmer h-5 w-14 rounded sm:w-16" />
                     </div>
                   </div>
                 ))}
@@ -777,7 +777,7 @@ export default function PricingStudio({
 
               {/* Ranked Top 5 Host-Deduplicated Comparable Listings */}
               <div className="mt-4 overflow-hidden rounded-2xl border border-[#E8E3D9] bg-[#FAF8F4]/50">
-                <div className="flex items-center justify-between border-b border-[#E8E3D9] bg-[#FAF8F4] px-4 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#E8E3D9] bg-[#FAF8F4] px-4 py-2.5">
                   <span className="font-mono-label text-[10px] font-semibold uppercase tracking-wider text-[#7A756C]">
                     TOP 5 HOST-DEDUPLICATED COMPARABLES
                   </span>

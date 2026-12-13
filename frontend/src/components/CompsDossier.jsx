@@ -90,42 +90,42 @@ export default function CompsDossier({
       compsMeta.unique_pool_count < 5)
 
   return (
-    <main className="mx-auto max-w-[1320px] px-4 pt-6 sm:px-6">
+    <main className="mx-auto max-w-[1320px] px-3 pt-5 sm:px-6 sm:pt-6">
       {/* Editorial Hero Header */}
-      <div className="flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 pb-5 lg:flex-row lg:items-end lg:pb-6">
         <div>
-          <div className="flex items-center gap-2 font-mono-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D96B38]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#D96B38]" />
+          <div className="flex items-center gap-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B38] sm:text-[11px]">
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#D96B38]" />
             <span>
               GEOSPATIAL NEIGHBORHOOD INTEL · {compsMeta ? `${compsMeta.unique_pool_count} UNIQUE HOSTS IN POOL` : 'HOST-DEDUPLICATED'}
             </span>
           </div>
-          <h1 className="mt-1.5 font-serif-display text-4xl leading-[1.03] tracking-tight text-[#141413] sm:text-5xl">
+          <h1 className="mt-1.5 font-serif-display text-3xl leading-[1.04] tracking-tight text-[#141413] sm:text-4xl lg:text-5xl">
             {form.neighbourhood} Comps.{' '}
             <span className="italic text-[#5C5953]">No duplicates.</span>
           </h1>
         </div>
 
-        <div className="w-full max-w-sm rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm">
+        <div className="w-full rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm lg:max-w-sm">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F2EC]">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F2EC]">
                 <MapPin className="h-4 w-4 text-[#D96B38]" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
                   Subject Filter Target
                 </div>
-                <div className="text-sm font-semibold text-[#141413]">
+                <div className="truncate text-sm font-semibold text-[#141413]">
                   {form.neighbourhood}, {form.borough}
                 </div>
               </div>
             </div>
-            <span className="font-mono-label text-xs font-semibold text-[#D96B38]">
+            <span className="shrink-0 font-mono-label text-xs font-semibold text-[#D96B38]">
               {referencePred ? `$${Math.round(referencePred)}/nt` : '—'}
             </span>
           </div>
-          <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
             <span>{form.room_type}</span>
             <span>{minGuests} Guests</span>
             <span>{radiusKm.toFixed(2)} km</span>
@@ -140,8 +140,8 @@ export default function CompsDossier({
       )}
 
       {/* Top 4 Real KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               01 / AVG COMP RATE
@@ -150,7 +150,7 @@ export default function CompsDossier({
               ACTIVE
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             ${compsMeta ? Math.round(compsMeta.comp_avg_price).toLocaleString() : '—'}
             <span className="ml-1 text-sm font-normal text-[#7A756C]">/ nt</span>
           </div>
@@ -161,7 +161,7 @@ export default function CompsDossier({
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               02 / MEDIAN DISTANCE
@@ -170,7 +170,7 @@ export default function CompsDossier({
               HAVERSINE
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {compsMeta ? compsMeta.comp_median_distance_km.toFixed(2) : '—'}
             <span className="ml-1 text-sm font-normal text-[#7A756C]">km</span>
           </div>
@@ -179,7 +179,7 @@ export default function CompsDossier({
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               03 / UNIQUE HOST RATIO
@@ -188,7 +188,7 @@ export default function CompsDossier({
               RATIO
             </span>
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {compsMeta ? `${compsMeta.dedup_ratio_pct.toFixed(1)}%` : '—'}
           </div>
           <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
@@ -198,7 +198,7 @@ export default function CompsDossier({
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
               04 / FILTER POSTURE
@@ -245,12 +245,12 @@ export default function CompsDossier({
       )}
 
       {/* Working Filter Bar */}
-      <section className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="mt-5 flex flex-col justify-between gap-3.5 rounded-[20px] border border-[#E8E3D9] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-4 xl:flex-row xl:items-center">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setDedupHost((prev) => !prev)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer sm:w-auto ${
               dedupHost
                 ? 'bg-[#D96B38] text-white shadow-sm'
                 : 'border border-[#E0DAD0] bg-[#FAF8F4] text-[#141413] hover:border-[#141413]'
@@ -261,14 +261,14 @@ export default function CompsDossier({
           </button>
 
           {/* Min Guests Stepper */}
-          <div className="flex items-center gap-2.5 rounded-full border border-[#E8E3D9] bg-[#FAF8F4] px-3.5 py-1.5">
+          <div className="flex items-center gap-2 rounded-full border border-[#E8E3D9] bg-[#FAF8F4] px-3 py-1.5 sm:gap-2.5 sm:px-3.5">
             <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
               Target Guests
             </span>
             <button
               type="button"
               onClick={() => setMinGuests((g) => Math.max(1, g - 1))}
-              className="flex h-5 w-5 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] hover:border-[#141413] cursor-pointer"
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] hover:border-[#141413] cursor-pointer sm:h-5 sm:w-5"
               aria-label="Decrease target guests"
             >
               <Minus className="h-3 w-3" />
@@ -279,7 +279,7 @@ export default function CompsDossier({
             <button
               type="button"
               onClick={() => setMinGuests((g) => Math.min(16, g + 1))}
-              className="flex h-5 w-5 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] hover:border-[#141413] cursor-pointer"
+              className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E0DAD0] bg-white text-[#141413] hover:border-[#141413] cursor-pointer sm:h-5 sm:w-5"
               aria-label="Increase target guests"
             >
               <Plus className="h-3 w-3" />
@@ -309,8 +309,8 @@ export default function CompsDossier({
         </div>
 
         {/* Proximity Radius Slider + CSV Button */}
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-3 rounded-full border border-[#E8E3D9] bg-[#FAF8F4] px-4 py-1.5">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E8E3D9] bg-[#FAF8F4] px-3.5 py-2 sm:w-auto sm:flex-nowrap sm:gap-3 sm:rounded-full sm:px-4 sm:py-1.5">
             <span className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
               Radius
             </span>
@@ -321,7 +321,7 @@ export default function CompsDossier({
               step={0.25}
               value={radiusKm}
               onChange={(e) => setRadiusKm(Number(e.target.value))}
-              className="estiance-slider w-28"
+              className="estiance-slider min-w-[90px] flex-1 sm:w-28 sm:flex-none"
               aria-label="Proximity Radius km"
             />
             <span className="min-w-[3.4rem] text-right font-mono-label text-xs font-semibold text-[#141413]">
@@ -336,9 +336,9 @@ export default function CompsDossier({
             type="button"
             onClick={onExportCsv}
             disabled={!comps.length}
-            className="inline-flex items-center gap-2 rounded-full bg-[#141413] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#D96B38] disabled:opacity-45 cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141413] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#D96B38] disabled:opacity-45 cursor-pointer sm:w-auto sm:py-2"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 shrink-0" />
             <span>Export Clean Comps Dossier (.csv)</span>
           </button>
         </div>
@@ -350,7 +350,7 @@ export default function CompsDossier({
           ? [0, 1, 2, 3, 4, 5].map((i) => (
               <div
                 key={i}
-                className="rounded-[20px] border border-[#E8E3D9] bg-white p-5"
+                className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 sm:p-5"
               >
                 <div className="estiance-shimmer h-5 w-24 rounded-full" />
                 <div className="estiance-shimmer mt-4 h-5 w-3/4 rounded" />
@@ -365,7 +365,7 @@ export default function CompsDossier({
               return (
                 <article
                   key={`${comp.id}-${idx}`}
-                  className="flex flex-col justify-between rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)] transition hover:border-[#D96B38]/60"
+                  className="flex flex-col justify-between rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] transition hover:border-[#D96B38]/60 sm:p-5"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

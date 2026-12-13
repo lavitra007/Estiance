@@ -1,12 +1,26 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: #F6F4EF;
     color: #141413;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-serif-display {
@@ -57,13 +71,14 @@ input[type="range"].estiance-slider {
   border-radius: 999px;
   background: #E8E3D9;
   outline: none;
+  touch-action: none;
 }
 
 input[type="range"].estiance-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: #D96B27;
   border: 2.5px solid #FFFFFF;
@@ -72,8 +87,8 @@ input[type="range"].estiance-slider::-webkit-slider-thumb {
 }
 
 input[type="range"].estiance-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: #D96B27;
   border: 2.5px solid #FFFFFF;

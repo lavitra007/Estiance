@@ -13,6 +13,7 @@ import {
   YAxis,
 } from 'recharts'
 import { MapPin } from 'lucide-react'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 
 function EditorialTooltip({ active, payload, label, valueFormatter }) {
   if (!active || !payload || !payload.length) return null
@@ -29,6 +30,7 @@ function EditorialTooltip({ active, payload, label, valueFormatter }) {
 }
 
 export default function MarketAnalytics({ form, onMarketDataChange }) {
+  const isMobile = useMediaQuery('(max-width: 639px)')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -96,40 +98,40 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
   const seg = data?.host_segmentation
 
   return (
-    <main className="mx-auto max-w-[1320px] px-4 pt-6 sm:px-6">
+    <main className="mx-auto max-w-[1320px] px-3 pt-5 sm:px-6 sm:pt-6">
       {/* Editorial Hero Header */}
-      <div className="flex flex-col justify-between gap-4 pb-6 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 pb-5 lg:flex-row lg:items-end lg:pb-6">
         <div>
-          <div className="flex items-center gap-2 font-mono-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[#D96B38]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#D96B38]" />
+          <div className="flex items-center gap-2 font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D96B38] sm:text-[11px]">
+            <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#D96B38]" />
             <span>SUBMARKET LENS · INSIDE AIRBNB NYC</span>
           </div>
-          <h1 className="mt-1.5 font-serif-display text-4xl leading-[1.03] tracking-tight text-[#141413] sm:text-5xl">
+          <h1 className="mt-1.5 font-serif-display text-3xl leading-[1.04] tracking-tight text-[#141413] sm:text-4xl lg:text-5xl">
             {form.neighbourhood}.{' '}
             <span className="italic text-[#5C5953]">Rate Intelligence.</span>
           </h1>
         </div>
 
-        <div className="w-full max-w-sm rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm">
+        <div className="w-full rounded-2xl border border-[#E8E3D9] bg-white p-3.5 shadow-sm lg:max-w-sm">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F2EC]">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F5F2EC]">
                 <MapPin className="h-4 w-4 text-[#D96B38]" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="font-mono-label text-[10px] uppercase tracking-wider text-[#7A756C]">
                   Active Submarket
                 </div>
-                <div className="text-sm font-semibold text-[#141413]">
+                <div className="truncate text-sm font-semibold text-[#141413]">
                   {data?.neighbourhood || form.neighbourhood}, {data?.borough || form.borough}
                 </div>
               </div>
             </div>
-            <span className="font-mono-label text-xs font-semibold text-[#141413]">
+            <span className="shrink-0 font-mono-label text-xs font-semibold text-[#141413]">
               {data ? `${data.listing_count.toLocaleString()} listings` : '—'}
             </span>
           </div>
-          <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-[#141413] px-3 py-1.5 font-mono-label text-[10px] uppercase tracking-wider text-[#F5F2EC]">
             <span>P25: ${q ? Math.round(q.p25) : '—'}</span>
             <span>P50: ${q ? Math.round(q.p50) : '—'}</span>
             <span>P90: ${q ? Math.round(q.p90) : '—'}</span>
@@ -144,68 +146,68 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
       )}
 
       {/* Top 4 Quantile KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
-          <div className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
             01 / MEDIAN RATE (P50)
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             ${q ? Math.round(q.p50).toLocaleString() : '—'}
-            <span className="ml-1 text-sm font-normal text-[#7A756C]">/ nt</span>
+            <span className="ml-1 text-xs font-normal text-[#7A756C] sm:text-sm">/ nt</span>
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             P25 Floor: ${q ? Math.round(q.p25).toLocaleString() : '—'} / night
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
-          <div className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
             02 / TOP QUARTILE (P75)
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             ${q ? Math.round(q.p75).toLocaleString() : '—'}
-            <span className="ml-1 text-sm font-normal text-[#7A756C]">/ nt</span>
+            <span className="ml-1 text-xs font-normal text-[#7A756C] sm:text-sm">/ nt</span>
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             P90 Ceiling: ${q ? Math.round(q.p90).toLocaleString() : '—'} / night
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
-          <div className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
             03 / ACTIVE LISTINGS
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#141413]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
             {data ? data.listing_count.toLocaleString() : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             Mean Rate: ${q ? Math.round(q.mean).toLocaleString() : '—'} / night
           </div>
         </div>
 
-        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-5 shadow-[0_2px_12px_rgba(20,20,19,0.03)]">
-          <div className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[#7A756C]">
+        <div className="rounded-[20px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-5">
+          <div className="font-mono-label text-[9px] uppercase tracking-[0.1em] text-[#7A756C] sm:text-[10px]">
             04 / DISTRIBUTION SKEW
           </div>
-          <div className="mt-2 font-sans text-3xl font-bold tracking-tight text-[#D96B38]">
+          <div className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#D96B38] sm:text-3xl">
             {q ? q.skew.toFixed(2) : '—'}
           </div>
-          <div className="mt-2 font-mono-label text-[11px] text-[#7A756C]">
+          <div className="mt-2 font-mono-label text-[10px] text-[#7A756C] sm:text-[11px]">
             Std Dev: ${q ? Math.round(q.std).toLocaleString() : '—'} / night
           </div>
         </div>
       </section>
 
       {/* Row 1 Charts: Histogram + Room Type Median Comparison */}
-      <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-12">
         {/* 01 / Nightly Rate Distribution */}
-        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-7">
+        <div className="min-w-0 rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 01 / NIGHTLY RATE DISTRIBUTION
               </div>
-              <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+              <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
                 Empirical Price Histogram
               </h2>
             </div>
@@ -214,22 +216,25 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
             </span>
           </div>
 
-          <div className="mt-4 h-[270px] w-full">
+          <div className="mt-4 h-[225px] w-full sm:h-[270px]">
             {loading && !histogramData.length ? (
               <div className="estiance-shimmer h-full w-full rounded-2xl" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={histogramData} margin={{ top: 18, right: 12, left: -12, bottom: 4 }}>
+                <BarChart
+                  data={histogramData}
+                  margin={{ top: 18, right: isMobile ? 6 : 12, left: isMobile ? -18 : -12, bottom: 4 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke="#EFECE5" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={{ stroke: '#E8E3D9' }}
                     tickLine={false}
                     interval="preserveStartEnd"
                   />
                   <YAxis
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -265,35 +270,43 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
         </div>
 
         {/* 02 / Room Type Median Comparison */}
-        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-5">
+        <div className="min-w-0 rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-5">
           <div>
             <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
               02 / ROOM TYPE MEDIAN COMPARISON
             </div>
-            <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+            <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
               Category Rate Structure
             </h2>
           </div>
 
-          <div className="mt-4 h-[270px] w-full">
+          <div className="mt-4 h-[225px] w-full sm:h-[270px]">
             {loading && !data?.room_type_medians?.length ? (
               <div className="estiance-shimmer h-full w-full rounded-2xl" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={data?.room_type_medians || []}
-                  margin={{ top: 18, right: 12, left: -8, bottom: 4 }}
+                  margin={{ top: 18, right: isMobile ? 6 : 12, left: isMobile ? -14 : -8, bottom: 4 }}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#EFECE5" vertical={false} />
                   <XAxis
                     dataKey="room_type"
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    interval={0}
+                    tickFormatter={(v) =>
+                      isMobile
+                        ? String(v)
+                            .replace('Entire home/apt', 'Entire')
+                            .replace(' room', '')
+                        : v
+                    }
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={{ stroke: '#E8E3D9' }}
                     tickLine={false}
                   />
                   <YAxis
                     tickFormatter={(v) => `$${v}`}
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -315,15 +328,15 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
       </section>
 
       {/* Row 2: Price-per-Guest Scaling Curve + Host Operator Segmentation */}
-      <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <section className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-12">
         {/* 03 / Price-per-Guest Scaling Curve */}
-        <div className="rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-7">
+        <div className="min-w-0 rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 03 / CAPACITY SCALING ECONOMICS
               </div>
-              <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+              <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
                 Median Rate &amp; Price-per-Guest Curve (1–8 Guests)
               </h2>
             </div>
@@ -337,22 +350,25 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
             </div>
           </div>
 
-          <div className="mt-4 h-[250px] w-full">
+          <div className="mt-4 h-[220px] w-full sm:h-[250px]">
             {loading && !capacityData.length ? (
               <div className="estiance-shimmer h-full w-full rounded-2xl" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={capacityData} margin={{ top: 14, right: 16, left: -8, bottom: 4 }}>
+                <LineChart
+                  data={capacityData}
+                  margin={{ top: 14, right: isMobile ? 8 : 16, left: isMobile ? -14 : -8, bottom: 4 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke="#EFECE5" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={{ stroke: '#E8E3D9' }}
                     tickLine={false}
                   />
                   <YAxis
                     tickFormatter={(v) => `$${v}`}
-                    tick={{ fontSize: 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
+                    tick={{ fontSize: isMobile ? 9 : 10, fill: '#7A756C', fontFamily: 'JetBrains Mono' }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -387,9 +403,9 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
         </div>
 
         {/* 04 / Host Operator Segmentation */}
-        <div className="flex flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-6 shadow-[0_2px_12px_rgba(20,20,19,0.03)] lg:col-span-5">
+        <div className="flex min-w-0 flex-col justify-between rounded-[22px] border border-[#E8E3D9] bg-white p-4 shadow-[0_2px_12px_rgba(20,20,19,0.03)] sm:p-6 lg:col-span-5">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A756C]">
                 04 / HOST OPERATOR SEGMENTATION
               </span>
@@ -397,13 +413,13 @@ export default function MarketAnalytics({ form, onMarketDataChange }) {
                 {seg ? `${seg.total_hosts.toLocaleString()} Unique Hosts` : '—'}
               </span>
             </div>
-            <h2 className="mt-1 font-serif-display text-2xl text-[#141413]">
+            <h2 className="mt-1 font-serif-display text-xl text-[#141413] sm:text-2xl">
               Single-Listing vs. Multi-Unit Operators
             </h2>
 
             {/* Two-tone proportional bar */}
             <div className="mt-5">
-              <div className="mb-2 flex justify-between font-mono-label text-xs font-semibold">
+              <div className="mb-2 flex flex-wrap justify-between gap-2 font-mono-label text-[11px] font-semibold sm:text-xs">
                 <span className="text-[#D96B38]">
                   Single-Listing: {seg ? `${seg.single_host_pct.toFixed(1)}%` : '—'}
                 </span>
